@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMC Data Extractor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SMC Data Extractor</h1>
+            <p>Extract meter reading data from SMC modules</p>
+        </header>
+        
+        <div class="content">
+            <div id="statusMessage" class="status-message"></div>
+            
+            <div class="form-section">
+                <h2>Extraction Parameters</h2>
+                <form id="extractionForm">
+                    <div class="form-group">
+                        <label for="readingsDate">Readings Date <span class="required">*</span></label>
+                        <input type="date" id="readingsDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Time Range <span class="optional-badge">Optional</span></label>
+                        <div class="time-inputs">
+                            <div>
+                                <label for="timeStart">Start Time</label>
+                                <input type="time" id="timeStart" value="00:00">
+                            </div>
+                            <div>
+                                <label for="timeEnd">End Time</label>
+                                <input type="time" id="timeEnd" value="23:59">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="csvFile">Module Serial Numbers CSV <span class="required">*</span></label>
+                        <p class="file-help">CSV should contain serial numbers in the first column without headers</p>
+                        <p class="file-help">CSV Must not contain any heading rows</p>
+                        <p class="file-help">Serial numbers in CSV but be formatted without any dash (-) e.g.: 3306001799</p>
+                        <div class="file-upload">
+                            <i>📁</i>
+                            <p>Drag & drop your CSV file here</p>
+                            <p>or</p>
+                            <p><strong>Click to browse</strong></p>
+                            <input type="file" id="csvFile" accept=".csv" required>
+                        </div>
+                        
+                    </div>
+                    
+                    <button type="submit" id="extractBtn">Extract Data</button>
+                </form>
+            </div>
+            
+            <div class="progress-section" style="display: none;" id="progressSection">
+                <h2>Extraction Progress</h2>
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressText">Processing...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+            
+            <div class="results-section" style="display: none;" id="resultsSection">
+                <h2>Extraction Results</h2>
+                <p id="resultsSummary"></p>
+                
+                <div style="overflow-x: auto;">
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Serial Number</th>
+                                <th>Online</th>
+                                <th>Online Since</th>
+                                <th>Last Seen Online</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                                <th>Service Point ID</th>
+                                <th>Meter Serial</th>
+                                <th>Volume Offset</th>
+                                <th>Read Time</th>
+                                <th>Read Volume</th>
+                                <th>Read Flow</th>
+                                <th>Last Read Time</th>
+                                <th>Last Read Volume</th>
+                                <th>Last Read Flow</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <button class="download-btn" id="downloadBtn">Download Excel Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
